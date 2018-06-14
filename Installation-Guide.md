@@ -8,5 +8,6 @@ The installer has the ability to build the database tables required, without spe
 
 Go to the location of `SocializeInstaller.jar`, and execute the following command:
 ```
-bla
+java -jar SocializeInstaller.jar -Method:BuildDatabase -DatabasePath:/app/oracle/oradata/ORCL/ -JDBC:"jdbc:oracle:thin:@localhost:1521:ORCL" -DatabaseUser:”sys as sysdba” -DatabasePassword:password -NewDBUserPassword:password1
 ```
+The above command
