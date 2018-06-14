@@ -120,3 +120,43 @@ Steps:
 **NOTE**: Please be aware that by changing the Cookie Path of OBIEE, the session cookie that browsers use to communicate with the analytics server will now be visible to all deployments hosted on WebLogic. This means that if a malicious deployment is hosted on the WebLogic server, the harmful application will have access to OBIEE user sessions. If only trusted applications are deployed on the WebLogic server, then there is no security risk in performing this action.
 
 **NOTE**: The application, by default, authenticates users using OBIEE's SOAP web services. The above steps are required in order for this authentication to take place. If modification of the instanceconfig.xml to open the cookie availability is undesired, then there is an option to opt out of enforced authentication. **WARNING**: this will allow the application to be vulnerable to attacks where users can forge personal credentials to pose as other users. Without authenticating against OBIEE, there is no way to avoid this. To do this, please refer to the application constants section below.
+
+# Configuration
+
+ChitChat requires several configuration parameters to be set up in the database. To configure the application you must log in to the database schema as the `RMREP` user, and insert the values manually into the `APPLICATION_CONSTANT` table.
+
+The current columns in the table are `id`, `version`, `key`, `value`, and `encrypted`. The `version` and `encrypted` fields should be left as `0`. The identifier should be incremented as required. The `key` and `value` pairs are described below.
+
+## Required Parameters
+
+### Administrators
+
+This parameter allows administrators special functions, such as deleting annotations or documents when necessary. 
+
+They key for this variable is `admin`, and should be set to a string containing usernames who are desired to be administrators, delimited by the character of your choosing. The minimum value should be `weblogic`.
+
+### Server Port
+
+This parameter informs the application of which port to access for web services to authenticate. If the users will not be authenticated with cookies, then this variable can be left absent. However, if the users are to be authenticated using their web session, then this variable must be set to the correct port.
+
+The key for this variable is `serverport`, and the value is simply the port number. Please keep in mind, this is the Analytics port, not the WebLogic port.
+
+### Protocol
+
+The key for this variable is `protocol`, and the value is the protocol (`http`, or `https`).
+
+### User Profiles
+
+User Profiles require a directory to store profile images in. The application constant to assign for this feature is named `uploadpath`.
+
+The `uploadpath` option must contain a valid directory path on the file system. For example, `C:\Program Files\rm\` or `/var/rm/`. Please verify the correct directory exists, has applicable permissions (666), and that the path provided to the application indicates a directory (it must end with `\` or `/`).
+
+### Email Sharing
+
+ChitChat provides sharing of comments and annotations through Email ( via SMTP). The settings to share these emails are required, and must be set. If email sharing functionality is not desired, then the following parameters must be set to dummy values. The key values are `smtp_server`, `smtp_sender`, and `smtp_password`.
+
+The `smtp_server` value must be set to a valid SMTP server. The `smtp_sender` value must be set to the email address to be logged in as. The final required parameter, `smtp_password`, must be set to the password of the user.
+
+Before testing this integration, be sure to verify all fields are correct. If they are not correct, then the integration will fail.
+
+Please note that some SMTP servers, she utilized this way, will send these emails to the spam folders of recipients. Please ensure this folder is checked, and appropriate emails are marked as "Not spam".
