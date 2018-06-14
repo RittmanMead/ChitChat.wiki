@@ -64,3 +64,18 @@ datasource.maxCapacity=10
 #datasource.shrinkPeriodMinutes=
 datasource.test.query=SQL SELECT * FROM DUAL
 ```
+
+All other lines in this properties file should remain the same. Once properly configured, execute the `create-ds.py` script using WLST. In 12c, the standard path to this tool is `<BI>/oracle_common/common/bin/wlst.sh`, and in 11g the standard path is `<WL_HOME>/server/bin/wlst.sh`.
+
+Execute the script by running the following command, providing appropriate paths where required:
+
+```
+<BI>/oracle_common/common/bin/wlst.sh ./create-ds.py
+```
+
+If the script fails, please verify all input variables in the properties file. You might also have to delete the partially created JNDI Data Source from the WebLogic Console, before trying to run the script again.
+
+Once the script completes successfully, verify through the WebLogic Console that the appropriate JNDI Data Source has been instantiated. The Data Source name will be `jdbc/rmrep_datasource`.
+
+## Deploying the Application on WebLogic Server
+
