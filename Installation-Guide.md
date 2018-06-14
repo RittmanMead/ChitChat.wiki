@@ -112,9 +112,9 @@ To allow the commentary tool to view this cookie, the OBIEE cookie path must be 
 Steps:
 1. Open the `instanceconfig.xml` file. (Default 11g path: `<MW_HOME>\instances\instance1\config\OracleBIPresentationServicesComponent\coreapplication_obips1\instanceconfig.xml`, Default 12c path: `<MW_HOME>\user_projects\domains\bi\config\fmwconfig\biconfig\OBIPS\instanceconfig.xml`)
 1. Find the `<Security>` block and insert the following code inside it:
-  ```
-  <CookiePath>/</CookiePath>
-  ```
+    ```
+    <CookiePath>/</CookiePath>
+    ```
 1. Save the changes to this file and restart the BI Server.
 
 **NOTE**: Please be aware that by changing the Cookie Path of OBIEE, the session cookie that browsers use to communicate with the analytics server will now be visible to all deployments hosted on WebLogic. This means that if a malicious deployment is hosted on the WebLogic server, the harmful application will have access to OBIEE user sessions. If only trusted applications are deployed on the WebLogic server, then there is no security risk in performing this action.
