@@ -110,13 +110,13 @@ The application integrates tightly with the BI Server, to the point of requiring
 To allow the commentary tool to view this cookie, the OBIEE cookie path must be set to the root path. This will allow the cookie to still be visible where required, but also allow the application to receive the cookie from OBIEE.
 
 Steps:
+1. Open the `instanceconfig.xml` file. (Default 11g path: `<MW_HOME>\instances\instance1\config\OracleBIPresentationServicesComponent\coreapplication_obips1\instanceconfig.xml`, Default 12c path: `<MW_HOME>\user_projects\domains\bi\config\fmwconfig\biconfig\OBIPS\instanceconfig.xml`)
+1. Find the `<Security>` block and insert the following code inside it:
+  ```
+  <CookiePath>/</CookiePath>
+  ```
+1. Save the changes to this file and restart the BI Server.
 
-Open the instanceconfig.xml file. (Default 11g path: <MW_HOME>\instances\instance1\config\OracleBIPresentationServicesComponent\coreapplication_obips1\instanceconfig.xml, Default 12c path: <MW_HOME>\user_projects\domains\bi\config\fmwconfig\biconfig\OBIPS\instanceconfig.xml)
-Find the <Security> block.
-Insert the following code inside this block:
-<CookiePath>/</CookiePath>
-Now save the changes to this file and restart the BI Server for the changes to take effect.
+**NOTE**: Please be aware that by changing the Cookie Path of OBIEE, the session cookie that browsers use to communicate with the analytics server will now be visible to all deployments hosted on WebLogic. This means that if a malicious deployment is hosted on the WebLogic server, the harmful application will have access to OBIEE user sessions. If only trusted applications are deployed on the WebLogic server, then there is no security risk in performing this action.
 
-NOTE: Please be aware that by changing the Cookie Path of OBIEE, the session cookie that browsers use to communicate with the analytics server will now be visible to all deployments hosted on WebLogic. This means that if a malicious deployment is hosted on the WebLogic server, the harmful application will have access to OBIEE user sessions. If only trusted applications are deployed on the WebLogic server, then there is no security risk in performing this action.
-
-NOTE: The application, by default, authenticates users using OBIEE's SOAP web services. The above steps are required in order for this authentication to take place. If modification of the instanceconfig.xml to open the cookie availability is undesired, then there is an option to opt out of enforced authentication. WARNING: this will allow the application to be vulnerable to attacks where users can forge personal credentials to pose as other users. Without authenticating against OBIEE, there is no way to avoid this. To do this, please refer to the application constants section below.
+**NOTE**: The application, by default, authenticates users using OBIEE's SOAP web services. The above steps are required in order for this authentication to take place. If modification of the instanceconfig.xml to open the cookie availability is undesired, then there is an option to opt out of enforced authentication. **WARNING**: this will allow the application to be vulnerable to attacks where users can forge personal credentials to pose as other users. Without authenticating against OBIEE, there is no way to avoid this. To do this, please refer to the application constants section below.
