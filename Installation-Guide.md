@@ -2,7 +2,7 @@ This guide shows you how to install ChitChat. It will require you to have admini
 
 # Installation
 
-## Database Setup
+## Setting Up the Database
 
 The installer has the ability to build the database tables required, without specifying a new username. If the correct permissions are provided, the installer will create a new user `RMREP`, and create tables required for the application to operate correctly. The SQL scripts being executed can be found in the `SQLScripts` directory in the default installation directory. Please feel free to read those files (the installer replaces placeholders at runtime, so some syntax may not make perfect sense). For Oracle 12c databases, identify a pluggable database for the application to install to (The SID should be preceded by a `/`, rather than a `:` in the JDBC Connection String).
 
@@ -20,3 +20,47 @@ The above command requires the following parameters:
 * `-DatabasePassword` - Specifies the password for the user previously given.
 * `-NewDBUserPassword` - Indicates the password for the new database user (`RMREP`) being created.
 
+## Adding a WebLogic Data Source
+
+Use WLST to run the `create-ds.py` script found in the `ChitChatInstaller/jndiInstaller` directory.
+
+To use this script, modify the `ds.properties` file using the method of your choosing. Several lines must be modified in this file to reflect your installation. The most commonly changed lines include:
+* `domain.name`
+* `admin.url`
+* `admin.userName`
+* `admin.password`
+* `datasource.target`
+* `datasource.url`
+* `datasource.password`
+
+An example configuration for 12c can be found below:
+
+```
+#server connection info
+domain.name=bi
+admin.url=t3://localhost:9500
+admin.userName=weblogic
+admin.password=password1
+ 
+#server target info
+#Used if the target is a managed server
+datasource.target=Servers/bi_server1
+#Used if the target is a cluster
+#datasource.target=Clusters/bi_cluster
+ 
+#database connection info
+datasource.driver.class=oracle.jdbc.OracleDriver
+datasource.url=jdbc:oracle:thin:@localhost:1521/orcl
+ 
+#database user info. ONLY change the password
+datasource.username=RMREP
+datasource.password=password1
+ 
+#shouldn't change these
+datasource.name=jdbc/rmrep_datasource
+datasource.jndiname=jdbc/rmrep_datasource
+datasource.initialCapacity=1
+datasource.maxCapacity=10
+#datasource.shrinkPeriodMinutes=
+datasource.test.query=SQL SELECT * FROM DUAL
+```
