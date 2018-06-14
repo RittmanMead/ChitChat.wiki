@@ -79,3 +79,44 @@ Once the script completes successfully, verify through the WebLogic Console that
 
 ## Deploying the Application on WebLogic Server
 
+Use WLST to run the `deploySocialize.py` script found in the `ChitChatInstaller` directory.
+
+To use this script updated the `connect` command with username, password and url to connect to your Weblogic Server instance. You must also update the second parameter in `deploy` command to reflect your ChitChat access location.
+
+An example can be found below:
+
+```
+connect('weblogic', 'Admin123', 't3://localhost:9500')
+edit()
+startEdit()
+deploy('Socialize', '/app/oracle/ChitChatInstaller/war/Socialize.war', 'targets=bi_server1')
+save()
+activate()
+exit()
+```
+
+Execute the script by running the following command, providing appropriate paths where required:
+
+```
+<BI>/oracle_common/common/bin/wlst.sh ./deploySocialize.py
+```
+
+After executing this command, the Socialize deployment should be visible in the list of deployments, and it should be in an `Active` or `Running` status. Please go to the WebLogic Console to verify the deployment is both installed and running. If the deployment is not running, start the deployment. If the deployment fails to start, please look in the log located at `<FMW_HOME>/user_projects/domains/bifoundation_domain/socialize.log`. The WebLogic Data Source connection may not be set up correctly (exception will read `unable to resolve jdbc.rmrep_datasource`).
+
+## Activating Security
+
+The application integrates tightly with the BI Server, to the point of requiring users to be logged in to be able to add annotations, and only allowing owners of annotations to edit the given annotation. To allow the application to utilize these features, it requires visibility of the OBIEE generated cookie, which holds the identifier for the user's session. The application calls the OBIEE web services to authenticate users with the provided cookie.
+
+To allow the commentary tool to view this cookie, the OBIEE cookie path must be set to the root path. This will allow the cookie to still be visible where required, but also allow the application to receive the cookie from OBIEE.
+
+Steps:
+
+Open the instanceconfig.xml file. (Default 11g path: <MW_HOME>\instances\instance1\config\OracleBIPresentationServicesComponent\coreapplication_obips1\instanceconfig.xml, Default 12c path: <MW_HOME>\user_projects\domains\bi\config\fmwconfig\biconfig\OBIPS\instanceconfig.xml)
+Find the <Security> block.
+Insert the following code inside this block:
+<CookiePath>/</CookiePath>
+Now save the changes to this file and restart the BI Server for the changes to take effect.
+
+NOTE: Please be aware that by changing the Cookie Path of OBIEE, the session cookie that browsers use to communicate with the analytics server will now be visible to all deployments hosted on WebLogic. This means that if a malicious deployment is hosted on the WebLogic server, the harmful application will have access to OBIEE user sessions. If only trusted applications are deployed on the WebLogic server, then there is no security risk in performing this action.
+
+NOTE: The application, by default, authenticates users using OBIEE's SOAP web services. The above steps are required in order for this authentication to take place. If modification of the instanceconfig.xml to open the cookie availability is undesired, then there is an option to opt out of enforced authentication. WARNING: this will allow the application to be vulnerable to attacks where users can forge personal credentials to pose as other users. Without authenticating against OBIEE, there is no way to avoid this. To do this, please refer to the application constants section below.
