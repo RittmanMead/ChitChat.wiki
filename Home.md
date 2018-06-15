@@ -2,6 +2,6 @@ ChitChat is the Rittman Mead commentary tool for OBIEE. ChitChat enhances the BI
 
 To deploy the application please follow the [Installation Guide](https://github.com/RittmanMead/ChitChat/wiki/Installation-Guide).
 
-Specific compatibility can be found in the Technical Guide.
+Specific compatibility can be found in the [Technical Guide](https://github.com/RittmanMead/ChitChat/wiki/Technical-Guide).
 
 To use the application to its fullest capabilities, please refer to the [User Guide](https://github.com/RittmanMead/ChitChat/wiki/User-Guide).
