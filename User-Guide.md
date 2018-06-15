@@ -37,3 +37,8 @@ To add a comment to a report, open the commentary tool. Use the mouse to hover o
 
 ![Grey bar](https://github.com/RittmanMead/ChitChat/blob/master/images/Screen%20Shot%202016-01-05%20at%205.11.44%20PM.png)
 
+Click this gray bar to select the report. The viewport of the commentary window will change to display the report's comments. Comments can be added to this report by proceeding as usual.
+
+Click the `Back` icon to go back to the dashboard comments.
+
+![Back icon](https://github.com/RittmanMead/ChitChat/blob/master/images/Untitled%20Diagram-2.png)
