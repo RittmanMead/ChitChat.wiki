@@ -17,4 +17,10 @@ ChitChat allows users to add comments to dashboards, reports, and table rows, in
 
 To enable the addition of a comment, activate ChitChat by clicking on the activation icon. The Commentary mode of the application opens by default, or can be toggled on by clicking the top-most icon in the side-panel.
 
-![viewport](https://github.com/RittmanMead/ChitChat/blob/master/images/activate-2.png)
+![commentary](https://github.com/RittmanMead/ChitChat/blob/master/images/activate-2.png)
+
+## Adding a Comment to a Dashboard
+
+To add a comment to a dashboard, open ChitChat and click the "New" icon in the side-panel.
+
+![New icon](https://github.com/RittmanMead/ChitChat/blob/master/images/create.png)
