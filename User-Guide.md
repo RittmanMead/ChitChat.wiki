@@ -10,3 +10,11 @@ In this document, the area commonly referred to as the **side-panel**, is the da
 In this document, the area commonly referred to as the **viewport**, is the white column located on the left-hand side of the application. The viewport contains and displays comments and documents, as well as all modal windows to perform common actions, such as editing, deleting, etc.
 
 ![viewport](https://github.com/RittmanMead/ChitChat/blob/master/images/viewport.png)
+
+# Commentary
+
+ChitChat allows users to add comments to dashboards, reports, and table rows, in addition to replying to an existing comment.
+
+To enable the addition of a comment, activate ChitChat by clicking on the activation icon. The Commentary mode of the application opens by default, or can be toggled on by clicking the top-most icon in the side-panel.
+
+![viewport](https://github.com/RittmanMead/ChitChat/blob/master/images/activate-2.png)
