@@ -27,4 +27,4 @@ To add a comment to a dashboard, open ChitChat and click the "New" icon in the s
 
 The viewport will change to a new window where you can type the content of the comment, and then click the green `Submit` button.
 
-![Submit button](https://github.com/RittmanMead/ChitChat/blob/master/images/Untitled Diagram.png)
+![Submit button](https://github.com/RittmanMead/ChitChat/blob/master/images/Untitled%20Diagram.png)
