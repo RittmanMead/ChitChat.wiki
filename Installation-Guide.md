@@ -232,4 +232,4 @@ If you wish to remove `context1`, simple remove everything in the line where it 
 
 Now save and run the dashboard. A grey rectangle with an arrow should appear on the right side of the dashboard. Click this button to activate the commentary tool. 
 
-Congratulations! You have successfully installed ChitChat. To use the tool to its fullest capabilities, please refer to the Usage Guide.
+Congratulations! You have successfully installed ChitChat. To use the tool to its fullest capabilities, please refer to the [User Guide](https://github.com/RittmanMead/ChitChat/wiki/User-Guide).
