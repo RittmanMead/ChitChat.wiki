@@ -160,3 +160,76 @@ The `smtp_server` value must be set to a valid SMTP server. The `smtp_sender` va
 Before testing this integration, be sure to verify all fields are correct. If they are not correct, then the integration will fail.
 
 Please note that some SMTP servers, she utilized this way, will send these emails to the spam folders of recipients. Please ensure this folder is checked, and appropriate emails are marked as "Not spam".
+
+## Optional Parameters
+
+### Opt out of OBIEE Authentication
+
+This parameter, when set, allows the application to "opt out" of OBIEE authentication. This application constant is titled `security`.
+
+**WARNING**: this will allow the application to be vulnerable to attacks where users can forge personal credentials to pose as other users. Without authenticating against OBIEE, there is no way to avoid this.
+
+The `security` option must be set to `n` in order for this to take effect.
+
+### Slack
+
+Slack configuration requires two application constants to be set: `hasslack` and `slacktoken`.  
+
+The `hasslack` option, if Slack is to be configured, should be `y`.
+
+The `slacktoken` option must contain the Slack API key provided by Slack's integration portal.
+
+### JIRA/Confluence
+
+Jira/Confluence configuration requires three application constants to be set: `hasjira`, `jirahost`, and `jiralogin`.  
+
+The `hasjira` option, if Jira/Confluence is to be configured, should be `y`. 
+
+The `jirahost` option must contain the JIRA URL instance.
+
+The `jiralogin` option must contain the login username and password to access the JIRA instance, separated by a colon.
+
+### Salesforce Chatter
+
+Chatter configuration requires a handful of application constants to be set. Many of these are required because Chatter tokens expire within several hours. In order to automatically refresh the token, these several parameters are required.
+
+The `haschatter` option, if Chatter is to be configured, should be `y`.
+
+The `chatterurl` option should be set to the path of the Chatter instance.
+
+The `chatter_client_id` option should be set to the client identifier provided by the Chatter Integration App on the Salesforce instance.
+
+The `chatter_client_secret` option should be set should be set to the client secret provided by the Chatter Integration App on the Salesforce instance.
+
+The `chatter_username` option should be set to the login information of the integration user.
+
+The `chatter_pw` option should be the concatenation result of the user's login password, and the provided Salesforce security token.
+
+During execution of the chatter integrations, another environment variable, `chattertoken`, will be created. This is normal behavior for the application, and this option should never be modified.
+
+# Enabling the Application
+
+In order to use the application, you must add a small block of code on any given dashboard where you desire to have the application active. Follow the steps below to accomplish this:
+
+1. Go to the desired dashboard where you desire to have the application.
+1. Go to "Edit Dashboard".
+1. Add a new Column on the right-side of the dashboard.
+1. Add a Text Object inside the Column object you just created.
+1. Copy and Paste the following code into this text field and check the `Contains HTML Markup` box at the top. Click OK.
+    ```
+    <rm id="socializePageParams"
+    user="@{biServer.variables['NQ_SESSION.USER']}"
+    tab="@{dashboard.currentPage.name}"
+    page="@{dashboard.name}"
+    context1 = "@{pYear}">
+    </rm>
+    <script src="/Socialize/js/dashboard.js"></script>
+    ````
+
+This code block should remain largely unchanged, however the one customizable field is the `context` attribute. In the example above, we have an attribute `context1` set to equal the presentation variable `pYear`. This will filter all the comments on the page by year (e.g. when the `pYear` presentation variables is changed via a dropdown, all comments will be filtered by the year they were created on. Comments made in the context of 2011 will not show up in the context of 2012). If you wish to add additional contexts, add another attribute on the line BEFORE `context1`, named `context2`, and set it's value to another presentation variable using the same syntax.
+
+If you wish to remove `context1`, simple remove everything in the line where it is EXCEPT the `>` symbol.
+
+Now save and run the dashboard. A grey rectangle with an arrow should appear on the right side of the dashboard. Click this button to activate the commentary tool. 
+
+Congratulations! You have successfully installed ChitChat. To use the tool to its fullest capabilities, please refer to the Usage Guide.
