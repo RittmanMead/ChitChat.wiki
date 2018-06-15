@@ -28,3 +28,12 @@ To add a comment to a dashboard, open ChitChat and click the "New" icon in the s
 The viewport will change to a new window where you can type the content of the comment, and then click the green `Submit` button.
 
 ![Submit button](https://github.com/RittmanMead/ChitChat/blob/master/images/Untitled%20Diagram.png)
+
+If successful, the application will automatically return to the viewport and reload the current comments.
+
+## Adding a Comment to a Report
+
+To add a comment to a report, open the commentary tool. Use the mouse to hover over any report on the dashboard. A gray bar will appear at the bottom of the report. This gray bar will tell you how many comments are currently on the report. If there is at least one comment, the gray bar will report how long ago the most recent submission was.
+
+![Grey bar](https://github.com/RittmanMead/ChitChat/blob/master/images/Screen%20Shot%202016-01-05%20at%205.11.44%20PM.png)
+
