@@ -12,6 +12,8 @@ Go to the location of `SocializeInstaller.jar`, and execute the following comman
 java -jar SocializeInstaller.jar -Method:BuildDatabase -DatabasePath:/app/oracle/oradata/ORCL/ -JDBC:"jdbc:oracle:thin:@localhost:1521:ORCL" -DatabaseUser:”sys as sysdba” -DatabasePassword:password -NewDBUserPassword:password1
 ```
 
+If `"sys as sysdba"` is not recognised as a single value, try single quotes instead of the double.
+
 The above command requires the following parameters:
 * `-Method` - Tells the installer what process in the installation you wish to carry out, followed by a colon and the process name. In this case, building the database (`buildDatabase`).
 * `-DatabasePath` - Tells the installer where to place the datafiles for ChitChat in your database server.
@@ -231,5 +233,9 @@ This code block should remain largely unchanged, however the one customizable fi
 If you wish to remove `context1`, simple remove everything in the line where it is EXCEPT the `>` symbol.
 
 Now save and run the dashboard. A grey rectangle with an arrow should appear on the right side of the dashboard. Click this button to activate the commentary tool. 
+
+With Oracle Analytics Server (OAS, tested with version 5.5.0) you may have to enable HTML content in dashboards.
+Go to http://YOUR_OAS_HOST_NAME:9502/analytics/systemsettings/ and make sure the Allow HTML Content option is ticked.
+You will have to restart the bi_server presentation service after that, which you can do directly from the System Settings screen.
 
 Congratulations! You have successfully installed ChitChat. To use the tool to its fullest capabilities, please refer to the [User Guide](https://github.com/RittmanMead/ChitChat/wiki/User-Guide).
