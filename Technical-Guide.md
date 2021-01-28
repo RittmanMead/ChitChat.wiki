@@ -6,7 +6,7 @@
 
 * **Browser Compatibility**: Mozilla Firefox 36.x+, Chrome 43+, Safari 7.1.x+, Internet Explorer 11.0.x+
 
-* **OBIEE Version**: 11.1.1.7.x, 11.1.1.9.x, 12.2.1.x
+* **OBIEE/OAS Version**: OBIEE 11.1.1.7.x, OBIEE 11.1.1.9.x, OBIEE 12.2.1.x, OAS 5.5.0
 
 * **Database**: Oracle Database 11g R2, Oracle Database 12c, Microsoft SQL Server, Postgres, MySQL
 
